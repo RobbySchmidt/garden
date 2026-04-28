@@ -1,0 +1,108 @@
+import type { Art } from "#shared/types/art";
+
+export const arten: Art[] = [
+  {
+    slug: "rotkehlchen",
+    name: "Rotkehlchen",
+    latein: "Erithacus rubecula",
+    kategorie: "Vogel",
+    groesse: "14 cm",
+    lebensraum: "Hecke, Unterholz",
+    aktiv: "Ganzjährig",
+    image: {
+      src: "/images/rotkehlchen.jpg",
+      alt: "Rotkehlchen auf einem moosbewachsenen Zweig",
+    },
+  },
+  {
+    slug: "igel",
+    name: "Igel",
+    latein: "Erinaceus europaeus",
+    kategorie: "Säugetier",
+    groesse: "25 cm",
+    lebensraum: "Laubhaufen, Hecken",
+    aktiv: "Dämmerung, Nacht",
+    image: {
+      src: "/images/igel.jpg",
+      alt: "Igel im herbstlichen Laub",
+    },
+  },
+  {
+    slug: "mauerbiene",
+    name: "Gehörnte Mauerbiene",
+    latein: "Osmia cornuta",
+    kategorie: "Wildbiene",
+    groesse: "12 mm",
+    lebensraum: "Totholz, Lehmwände",
+    aktiv: "März – Mai",
+    image: {
+      src: "/images/mauerbiene.jpg",
+      alt: "Gehörnte Mauerbiene auf einer Apfelblüte",
+    },
+  },
+  {
+    slug: "tagpfauenauge",
+    name: "Tagpfauenauge",
+    latein: "Aglais io",
+    kategorie: "Schmetterling",
+    groesse: "6 cm Spw.",
+    lebensraum: "Brennnessel, Sommerflieder",
+    aktiv: "März – Oktober",
+    image: {
+      src: "/images/tagpfauenauge.jpg",
+      alt: "Tagpfauenauge mit geöffneten Flügeln auf einer Wiesenblume",
+    },
+  },
+  {
+    slug: "zaunkoenig",
+    name: "Zaunkönig",
+    latein: "Troglodytes troglodytes",
+    kategorie: "Vogel",
+    groesse: "9 cm",
+    lebensraum: "Dichtes Gebüsch",
+    aktiv: "Ganzjährig",
+    image: {
+      src: "/images/zaunkoenig.jpg",
+      alt: "Zaunkönig mit aufgestelltem Schwanz auf einem Zweig",
+    },
+  },
+  {
+    slug: "erdkroete",
+    name: "Erdkröte",
+    latein: "Bufo bufo",
+    kategorie: "Amphibie",
+    groesse: "12 cm",
+    lebensraum: "Feuchte Ecken, Teich",
+    aktiv: "Dämmerung",
+    image: {
+      src: "/images/erdkroete.jpg",
+      alt: "Erdkröte auf feuchter Erde zwischen Blättern",
+    },
+  },
+  {
+    slug: "hummel",
+    name: "Erdhummel",
+    latein: "Bombus terrestris",
+    kategorie: "Wildbiene",
+    groesse: "18 mm",
+    lebensraum: "Erdhöhlen, Wiesen",
+    aktiv: "März – September",
+    image: {
+      src: "/images/hummel.jpg",
+      alt: "Hummel auf einer roten Mohnblüte",
+    },
+  },
+  {
+    slug: "eichhoernchen",
+    name: "Eichhörnchen",
+    latein: "Sciurus vulgaris",
+    kategorie: "Säugetier",
+    groesse: "25 cm",
+    lebensraum: "Hohe Bäume, Hecken",
+    aktiv: "Tagsüber",
+    image: {
+      src: "/images/eichhoernchen.jpg",
+      alt: "Eichhörnchen auf einem moosbewachsenen Ast mit einer Nuss",
+    },
+  },
+];

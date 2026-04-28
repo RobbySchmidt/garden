@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght,wdth@12..96,300..700,75..125&family=Inter+Tight:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap');
+
+@import "tailwindcss";
+
+@import "tw-animate-css";
+
+@import "shadcn-vue/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    /* === M3 Erde-Rot Tonal-Palette === */
+    --color-p10:  #2A0B00;
+    --color-p20:  #5A1F0E;
+    --color-p30:  #6E2B19;
+    --color-p40:  #8B3A23;
+    --color-p50:  #A14E36;
+    --color-p60:  #C2674A;
+    --color-p70:  #DD8567;
+    --color-p80:  #FFB59A;
+    --color-p90:  #FFE3D5;
+    --color-p95:  #FFEDE5;
+    --color-p99:  #FFFBF8;
+
+    /* Sekundär (Sage-Mooshell) */
+    --color-s40:  #6B7F5A;
+    --color-s60:  #9DB088;
+    --color-s90:  #E0E9CC;
+
+    /* Tertiär (Honig-Ocker) */
+    --color-t40:  #7A5418;
+    --color-t60:  #B58645;
+    --color-t90:  #FFEDC9;
+
+    /* Surfaces */
+    --color-surf:           #FFF8F4;
+    --color-surf-c:         #FFE8DC;
+    --color-surf-c-high:    #FBDDCB;
+    --color-surf-c-highest: #F4D1BB;
+
+    /* On-/Outline */
+    --color-on-surf:        #2A0B00;
+    --color-on-surf-var:    #6E2B19;
+    --color-outline:        #C2674A;
+
+    /* Schriften */
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-sans:    "Inter Tight", system-ui, sans-serif;
+    --font-heading: var(--font-display);
+
+    /* Breakpoints */
+    --breakpoint-3xl: 120rem;
+    --breakpoint-4xl: 128rem;
+
+    /* Fluid font sizes */
+    --text-f-lg:  clamp(1rem, 0.97rem + 0.16vw, 1.125rem);
+    --text-f-xl:  clamp(1rem, 0.93rem + 0.33vw, 1.25rem);
+    --text-f-2xl: clamp(1.125rem, 1.03rem + 0.49vw, 1.5rem);
+    --text-f-3xl: clamp(1.545rem, 1.46rem + 0.43vw, 1.875rem);
+    --text-f-4xl: clamp(1.75rem, 1.62rem + 0.66vw, 2.25rem);
+    --text-f-5xl: clamp(2rem, 1.74rem + 1.32vw, 3rem);
+    --text-f-6xl: clamp(2.45rem, 2.11rem + 1.71vw, 3.75rem);
+    --text-f-7xl: clamp(2.8rem, 2.35rem + 2.24vw, 4.5rem);
+}
+
+@theme inline {
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* === shadcn-vue Variablen → M3-Token === */
+:root {
+    --background: var(--color-surf);
+    --foreground: var(--color-on-surf);
+    --card: var(--color-p99);
+    --card-foreground: var(--color-on-surf);
+    --popover: var(--color-p99);
+    --popover-foreground: var(--color-on-surf);
+    --primary: var(--color-p40);
+    --primary-foreground: var(--color-p95);
+    --secondary: var(--color-s40);
+    --secondary-foreground: var(--color-p95);
+    --muted: var(--color-surf-c);
+    --muted-foreground: var(--color-on-surf-var);
+    --accent: var(--color-p40);
+    --accent-foreground: var(--color-p95);
+    --destructive: var(--color-p40);
+    --destructive-foreground: var(--color-p95);
+    --border: rgb(45 11 0 / 0.10);
+    --input: rgb(45 11 0 / 0.15);
+    --ring: var(--color-p40);
+    --radius: 0.625rem;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        background-color: var(--color-surf);
+        color: var(--color-on-surf);
+        font-family: var(--font-sans);
+        font-feature-settings: "ss01", "ss02";
+    }
+    h1, h2, h3, h4, h5 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+    .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+@utility eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-p40);
+    font-weight: 500;
+}
+
+@utility italic-accent {
+    font-style: italic;
+    color: var(--color-p40);
+    font-variation-settings: "opsz" 96, "wdth" 110;
+}
+
+/* === Seasonal Tonal-Palette Overrides ===
+ * Default (kein data-season-Attribut) = Herbst aus dem @theme-Block.
+ * Andere Jahreszeiten überschreiben die M3-Token zur Laufzeit; alle
+ * Tailwind-Utilities (bg-p40, text-on-surf, ring-outline, …) und alle
+ * shadcn-Variablen (--background, --primary, …) cascaden automatisch
+ * mit, weil sie alle var(--color-*) nutzen.
+ */
+
+[data-season="spring"] {
+    /* Primary — frisches Blattgrün */
+    --color-p10:  #0A1F02;
+    --color-p20:  #173B0E;
+    --color-p30:  #2A571A;
+    --color-p40:  #3F7430;
+    --color-p50:  #558E45;
+    --color-p60:  #6FA85A;
+    --color-p70:  #88BC73;
+    --color-p80:  #B5D5A0;
+    --color-p90:  #DAEBC8;
+    --color-p95:  #E9F4DA;
+    --color-p99:  #F6FCEB;
+    /* Secondary — warme Knospe / Rost */
+    --color-s40:  #A8742E;
+    --color-s60:  #C68F4E;
+    --color-s90:  #F2DDC0;
+    /* Tertiary — Frühlingshimmel-Blau */
+    --color-t40:  #3D8FA8;
+    --color-t60:  #6FB0C5;
+    --color-t90:  #D5EBF2;
+    /* Surfaces */
+    --color-surf:           #FCFEF4;
+    --color-surf-c:         #EEF6DE;
+    --color-surf-c-high:    #E1EFC9;
+    --color-surf-c-highest: #D2E5B0;
+    /* On / Outline */
+    --color-on-surf:        #0A1F02;
+    --color-on-surf-var:    #2A571A;
+    --color-outline:        #6FA85A;
+}
+
+[data-season="summer"] {
+    /* Primary — warmes Weizen-Gold */
+    --color-p10:  #241800;
+    --color-p20:  #3D2A00;
+    --color-p30:  #5C4500;
+    --color-p40:  #7E5E00;
+    --color-p50:  #A07A00;
+    --color-p60:  #C99A2E;
+    --color-p70:  #DDB54E;
+    --color-p80:  #EDD085;
+    --color-p90:  #F8E6BA;
+    --color-p95:  #FCF1D6;
+    --color-p99:  #FFFCF2;
+    /* Secondary — tiefes Sommer-Grün */
+    --color-s40:  #3F6B3A;
+    --color-s60:  #6A8E5E;
+    --color-s90:  #D2E0C5;
+    /* Tertiary — Kornblumen-Lila */
+    --color-t40:  #4F4D8C;
+    --color-t60:  #7976AD;
+    --color-t90:  #DBDAE9;
+    /* Surfaces */
+    --color-surf:           #FFFCF2;
+    --color-surf-c:         #FBEDC9;
+    --color-surf-c-high:    #F4DFA8;
+    --color-surf-c-highest: #EDD085;
+    /* On / Outline */
+    --color-on-surf:        #241800;
+    --color-on-surf-var:    #5C4500;
+    --color-outline:        #A07A00;
+}
+
+[data-season="winter"] {
+    /* Primary — gedämpftes Petrol */
+    --color-p10:  #06121C;
+    --color-p20:  #15273A;
+    --color-p30:  #2A3D52;
+    --color-p40:  #3D5266;
+    --color-p50:  #52677B;
+    --color-p60:  #6E8395;
+    --color-p70:  #8DA0AF;
+    --color-p80:  #B0BFCB;
+    --color-p90:  #D2DBE3;
+    --color-p95:  #E2E9EE;
+    --color-p99:  #F5F8FA;
+    /* Secondary — tiefes Immergrün */
+    --color-s40:  #3D5C49;
+    --color-s60:  #5F7B6A;
+    --color-s90:  #D3DDD6;
+    /* Tertiary — warmes Kupfer */
+    --color-t40:  #A7591F;
+    --color-t60:  #C97F44;
+    --color-t90:  #F2D8C0;
+    /* Surfaces */
+    --color-surf:           #F8FAFC;
+    --color-surf-c:         #EAEFF3;
+    --color-surf-c-high:    #DDE5EB;
+    --color-surf-c-highest: #CFDAE2;
+    /* On / Outline */
+    --color-on-surf:        #06121C;
+    --color-on-surf-var:    #2A3D52;
+    --color-outline:        #6E8395;
+}
